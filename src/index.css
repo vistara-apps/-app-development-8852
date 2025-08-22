@@ -1,0 +1,51 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: hsl(220 20% 10%);
+  --text: hsl(220 20% 95%);
+  --accent: hsl(140 60% 50%);
+  --primary: hsl(220 70% 50%);
+  --surface: hsl(220 20% 15%);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+  color: var(--text);
+  background-color: var(--bg);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-text-size-adjust: 100%;
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-primary text-white px-lg py-md rounded-md font-semibold hover:opacity-90 transition-opacity duration-200 shadow-focus;
+  }
+  
+  .btn-secondary {
+    @apply bg-surface text-text px-lg py-md rounded-md font-semibold hover:bg-opacity-80 transition-all duration-200;
+  }
+  
+  .btn-outline {
+    @apply border border-primary text-primary px-lg py-md rounded-md font-semibold hover:bg-primary hover:text-white transition-all duration-200;
+  }
+  
+  .card {
+    @apply bg-surface rounded-lg p-lg shadow-card;
+  }
+  
+  .input-field {
+    @apply bg-bg border border-surface rounded-md px-md py-sm text-text placeholder-zinc-400 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent;
+  }
+}
